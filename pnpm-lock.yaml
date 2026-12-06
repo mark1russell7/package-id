@@ -239,6 +239,12 @@ importers:
       '@mark1russell7/collections':
         specifier: ^0.12.6
         version: 0.12.6
+      '@mark1russell7/optional':
+        specifier: ^1.6.0
+        version: 1.6.0
+      '@mark1russell7/rigor-generators':
+        specifier: ^0.2.10
+        version: 0.2.10
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -624,10 +630,6 @@ packages:
     resolution: {integrity: sha512-FiiKK/sAbp39ypGv+2XzYRc+s911pdCtu97UQ4LiKmQKHjqPiyocGO48r2YObucxUkQhnm9mCdkiQxW6rFjiAg==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/optional@1.5.1':
-    resolution: {integrity: sha512-UoxSaeYsIr1sf6KHFwdNZiweD9scysg0Gip5UD01qwcPjtQz+9q6sUahY0UESVJCljrhTQJTOQFT449VWVrXDQ==}
-    engines: {node: '>=22.12'}
-
   '@mark1russell7/optional@1.6.0':
     resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
     engines: {node: '>=22.12'}
@@ -733,8 +735,8 @@ packages:
     resolution: {integrity: sha512-WIo/zJhj8RRRdNCz8JKEXOMZ4iPSh1h3igFGiWgRoAZGgETPuW7bP2oBgKVbMKEHn66c+hoXuCnwrIjguBaByA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/rigor-generators@0.2.9':
-    resolution: {integrity: sha512-ssTLlGcAJ8Se13LEmj6YkkuKLtjZMtYEbZi/l/E4Y4z9pknGBepQOJzwKO3YNfPVRRwkUEvi0ECYDr7HoqsH1g==}
+  '@mark1russell7/rigor-generators@0.2.10':
+    resolution: {integrity: sha512-/exYn3Jxc2+8QyE9e6/ZC4NJt29gnFI/dgg8hrPQ32eleHoye4eDsWNIWEYXPCUisyZC08jhG8uT/s0QMbNrJQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-statistics@0.2.36':
@@ -2095,7 +2097,7 @@ snapshots:
   '@mark1russell7/collections@0.11.6':
     dependencies:
       '@mark1russell7/algebra': 0.8.10
-      '@mark1russell7/optional': 1.5.1
+      '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.36
     transitivePeerDependencies:
       - zod
@@ -2144,8 +2146,6 @@ snapshots:
 
   '@mark1russell7/files@0.0.3': {}
 
-  '@mark1russell7/optional@1.5.1': {}
-
   '@mark1russell7/optional@1.6.0': {}
 
   '@mark1russell7/otel-ts@0.16.4':
@@ -2165,11 +2165,11 @@ snapshots:
 
   '@mark1russell7/rigor-generators@0.1.19': {}
 
-  '@mark1russell7/rigor-generators@0.2.9': {}
+  '@mark1russell7/rigor-generators@0.2.10': {}
 
   '@mark1russell7/rigor-statistics@0.2.36':
     dependencies:
-      '@mark1russell7/rigor-generators': 0.2.9
+      '@mark1russell7/rigor-generators': 0.2.10
 
   '@mark1russell7/service@0.9.4(@opentelemetry/api@1.10.0)':
     dependencies:

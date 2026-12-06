@@ -71,6 +71,8 @@
   },
   "dependencies": {
     "@mark1russell7/collections": "^0.12.6",
+    "@mark1russell7/optional": "^1.6.0",
+    "@mark1russell7/rigor-generators": "^0.2.10",
     "yaml": "^2.9.1"
   }
 }

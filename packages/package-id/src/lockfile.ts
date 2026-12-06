@@ -6,6 +6,8 @@
  * The functions are plain functions with no fetch and no file read.
  */
 import { filterDAGFromRoot, type DAGNode } from "@mark1russell7/collections/dag";
+import { isRecord } from "@mark1russell7/optional/read";
+import { canonicalJson } from "@mark1russell7/rigor-generators";
 import { parseAllDocuments } from "yaml";
 import { formatPurl } from "./purl.ts";
 
@@ -85,19 +87,8 @@ export interface ClosureChange {
 
 type Entries = Record<string, unknown>;
 
-const isRecord = (value: unknown): value is Entries => typeof value === "object" && value !== null && !Array.isArray(value);
-
-/** This function gives the canonical JSON text of a value: the keys of each object in their order. */
-function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
-  if (isRecord(value)) {
-    return `{${Object.keys(value)
-      .sort()
-      .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
-      .join(",")}}`;
-  }
-  return JSON.stringify(value) ?? "null";
-}
+/** The canonical JSON text of a value (RFC 8785), from `@mark1russell7/rigor-generators`. */
+const canonical = (value: unknown): string => canonicalJson(value ?? null);
 
 /**
  * This function gives the key of the package of a dependency `name` with the version `ref`, as pnpm writes it in
