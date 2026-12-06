@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 // The build of the package for npm: an ES module and its declarations in build/. The workspace uses the source.
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/lockfile.ts"],
   outDir: "build",
   format: "esm",
   platform: "neutral",

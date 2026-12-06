@@ -43,6 +43,24 @@ versContains: build/index.d.ts#versContains
 versEnd: build/index.d.ts#versEnd
 versionScheme: build/index.d.ts#versionScheme
 
+## ./lockfile (build/lockfile.d.ts): names
+
+ClosureChange: build/lockfile.d.ts#ClosureChange
+ENVIRONMENT_SETTING: build/lockfile.d.ts#ENVIRONMENT_SETTING
+LOCK_SETTINGS: build/lockfile.d.ts#LOCK_SETTINGS
+LockChange: build/lockfile.d.ts#LockChange
+LockImporter: build/lockfile.d.ts#LockImporter
+LockPackage: build/lockfile.d.ts#LockPackage
+PNPM_LOCK_VERSIONS: build/lockfile.d.ts#PNPM_LOCK_VERSIONS
+PnpmLock: build/lockfile.d.ts#PnpmLock
+closureChange: build/lockfile.d.ts#closureChange
+closureChanged: build/lockfile.d.ts#closureChanged
+dependencyKey: build/lockfile.d.ts#dependencyKey
+lockClosure: build/lockfile.d.ts#lockClosure
+lockPurl: build/lockfile.d.ts#lockPurl
+packageKey: build/lockfile.d.ts#packageKey
+parsePnpmLock: build/lockfile.d.ts#parsePnpmLock
+
 ## Declarations
 
 ### build/index.d.ts#Cpe
@@ -190,3 +208,73 @@ export declare function versEnd(vers: Vers, version: string): string | undefined
 
 ### build/index.d.ts#versionScheme
 export declare function versionScheme(type: string): VersionScheme | undefined;
+
+### build/lockfile.d.ts#ClosureChange
+export interface ClosureChange {
+  readonly settings: readonly string[];
+  readonly importers: readonly string[];
+  readonly packages: readonly LockChange[];
+}
+
+### build/lockfile.d.ts#ENVIRONMENT_SETTING
+export declare const ENVIRONMENT_SETTING = "environment";
+
+### build/lockfile.d.ts#LOCK_SETTINGS
+export declare const LOCK_SETTINGS: readonly string[];
+
+### build/lockfile.d.ts#LockChange
+export interface LockChange {
+  readonly purl: string;
+  readonly key: string;
+  readonly kind: "added" | "removed" | "changed";
+}
+
+### build/lockfile.d.ts#LockImporter
+export interface LockImporter {
+  readonly path: string;
+  readonly packages: readonly string[];
+  readonly links: readonly string[];
+  readonly fingerprint: string;
+}
+
+### build/lockfile.d.ts#LockPackage
+export interface LockPackage {
+  readonly key: string;
+  readonly purl: string;
+  readonly dependencies: readonly string[];
+  readonly fingerprint: string;
+}
+
+### build/lockfile.d.ts#PNPM_LOCK_VERSIONS
+export declare const PNPM_LOCK_VERSIONS: readonly string[];
+
+### build/lockfile.d.ts#PnpmLock
+export interface PnpmLock {
+  readonly settings: Readonly<Record<string, string>>;
+  readonly importers: ReadonlyMap<string, LockImporter>;
+  readonly packages: ReadonlyMap<string, LockPackage>;
+}
+
+### build/lockfile.d.ts#closureChange
+export declare function closureChange(before: PnpmLock, after: PnpmLock, roots: readonly string[]): ClosureChange;
+
+### build/lockfile.d.ts#closureChanged
+export declare function closureChanged(change: ClosureChange): boolean;
+
+### build/lockfile.d.ts#dependencyKey
+export declare function dependencyKey(name: string, ref: string): string | undefined;
+
+### build/lockfile.d.ts#lockClosure
+export declare function lockClosure(lock: PnpmLock, roots: readonly string[]): {
+  importers: Set<string>;
+  packages: Set<string>;
+};
+
+### build/lockfile.d.ts#lockPurl
+export declare function lockPurl(key: string): string;
+
+### build/lockfile.d.ts#packageKey
+export declare function packageKey(key: string): string;
+
+### build/lockfile.d.ts#parsePnpmLock
+export declare function parsePnpmLock(text: string): PnpmLock;

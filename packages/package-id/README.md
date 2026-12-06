@@ -50,6 +50,28 @@ versContains(parseVers("vers:npm/>=1.0.0|<1.2.3")!, "1.1.0");
 | `cpeVersionOf(cpe)` | The version of a CPE name with no backslashes, or `undefined` for any version, no version or a wildcard. |
 | `modelNumberMatches(pattern, model)` | `true` when a model number or a SKU matches a CSAF pattern: `*` for any run, `?` for one character. |
 
+## The lockfile entry
+
+The entry `@mark1russell7/package-id/lockfile` reads a `pnpm-lock.yaml` of lockfile version 9. It also reads the environment document that pnpm 11 and later write first. A plan of CI jobs uses it to start a job only when a change alters a package of the job.
+
+```ts
+import { closureChange, closureChanged, parsePnpmLock } from "@mark1russell7/package-id/lockfile";
+
+const change = closureChange(parsePnpmLock(before), parsePnpmLock(after), ["packages/rig"]);
+closureChanged(change);
+// false when the change alters no package, importer or setting of the closure of packages/rig
+```
+
+| Function | What it gives |
+| --- | --- |
+| `parsePnpmLock(text)` | The importers, the packages with their purls, and the settings of a lockfile. It throws for a text that is not a lockfile of version 9. |
+| `lockClosure(lock, roots)` | The importers that the roots link, and the packages that they reach. The reach comes from `@mark1russell7/collections`. |
+| `closureChange(before, after, roots)` | The settings, the importers and the packages of the closure that the change adds, removes or alters. |
+| `closureChanged(change)` | `true` when the change alters the install of the closure. |
+| `dependencyKey(name, ref)`, `packageKey(key)`, `lockPurl(key)` | The key of a dependency in `snapshots`, the key with no peers, and the npm purl of a key. |
+
+A change of a setting alters each closure. The settings are the fields of `LOCK_SETTINGS`, for example `overrides`, and the environment document.
+
 ## The canonical form
 
 - The type is in lower case.
