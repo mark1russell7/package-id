@@ -210,8 +210,8 @@ importers:
         specifier: ^0.1.9
         version: 0.1.18
       '@mark1russell7/text':
-        specifier: ^0.0.39
-        version: 0.0.39
+        specifier: ^0.0.43
+        version: 0.0.43
       '@swc/core':
         specifier: ^1.15.0
         version: 1.16.31
@@ -806,6 +806,10 @@ packages:
 
   '@mark1russell7/text@0.0.39':
     resolution: {integrity: sha512-M/z7uBlAtOVNuBym/FLT6CUfun+09qH/c1pOBV/PZIBEYPvhhqG/ivCGzYK2qKDXdWILp6zsslJPVmsCCZ6mXg==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.43':
+    resolution: {integrity: sha512-S40DLoVykNVrHJKg+04EfYmDmQHGb+5C1k0Y0mF7uwuyf0M9q5jFEAsiWeU57DWJXm/mZvHM9nUMIP+372/qUw==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.6':
@@ -2202,6 +2206,8 @@ snapshots:
   '@mark1russell7/text@0.0.30': {}
 
   '@mark1russell7/text@0.0.39': {}
+
+  '@mark1russell7/text@0.0.43': {}
 
   '@mark1russell7/text@0.0.6': {}
 
